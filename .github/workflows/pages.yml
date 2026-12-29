@@ -22,6 +22,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: '12266719'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          accept-android-sdk-licenses: 'true'
+
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
@@ -31,11 +38,6 @@ jobs:
         run: |
           unzip -q Emissor-Android-1.0.zip -d android-build
           test -f android-build/settings.gradle
-
-      - name: Preparar Android SDK
-        run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Compilar APK
         run: gradle -p android-build assembleDebug --no-daemon
